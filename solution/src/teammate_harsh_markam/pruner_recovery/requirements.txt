@@ -1,0 +1,8 @@
+# pinned for bit-reproducible stage-3 results (LightGBM deterministic mode; polars pinned for any hashing / sort ties)
+# Python 3.12;  uv venv .venv --python 3.12 && uv pip install --python .venv -r requirements.txt
+polars==1.44.2
+lightgbm==4.6.0
+numpy==2.3.1
+scipy==1.17.1
+scikit-learn==1.8.0
+rapidfuzz==3.14.6

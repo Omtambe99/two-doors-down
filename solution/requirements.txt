@@ -1,0 +1,93 @@
+# Team HPC!! - Amazon ML Challenge 2026, business entity resolution - LOCAL pipeline environment (file 43).
+#
+# Pinned from the machine that built file 43 (python -m pip freeze + importlib.metadata, Mon 28 Sep 2026).
+# Every package below was installed before the first pipeline run (Fri 25 Sep 01:50 IST or earlier) and has not
+# changed since, so these are the versions that produced every local step of file 43.
+#   Python 3.13.13 (64-bit, CPython), Windows 11 Pro 10.0.26200, AMD64.
+#   GPU steps (MiniLM cross-encoder ce2): NVIDIA RTX 4070 12 GB, driver 591.86, torch CUDA 12.6 build.
+# The cloud xlm-roberta-large step has its own file: requirements_cloud.txt.  Details and licenses: docs/ENVIRONMENT.md.
+#
+# THE REPRODUCTION PATH (python -m src.repro.run) NEEDS ONLY requirements-repro.txt (CPU, no torch).  This file is the
+# full environment: it adds torch / transformers (MiniLM cross-encoder training and scoring, docs/TRAINING.md) and
+# anyascii (teammate code).
+#
+# Install (fresh venv):  python -m pip install -r requirements.txt
+# torch comes from the PyTorch CUDA 12.6 index.  On a machine without an NVIDIA GPU, replace the torch line with
+# torch==2.11.0 (CPU build): only the MiniLM fine-tuning/scoring steps need the GPU.
+--extra-index-url https://download.pytorch.org/whl/cu126
+
+# ---------------------------------------------------------------------------------------------------------------
+# Direct imports of the pipeline code (our src/, src/prep data-prep scripts, cloud-package local tools,
+# teammate recovery / blocking-miss code).  Which files use which package: docs/ENVIRONMENT.md section 3.
+# ---------------------------------------------------------------------------------------------------------------
+polars==1.44.2
+polars-runtime-32==1.44.2
+numpy==2.1.3
+scipy==1.17.1
+scikit-learn==1.8.0
+lightgbm==4.7.0
+RapidFuzz==3.14.6
+sparse-dot-topn==1.2.0
+# pyarrow is REQUIRED even though only one guarded import uses it: src/translit.py loads the learned
+# transliteration maps with pyarrow inside "except Exception: pass", so without pyarrow the maps are silently skipped
+# and normalisation (hence blocking and every feature) changes without any error.
+pyarrow==25.0.1
+psutil==7.2.2
+indic_transliteration==2.3.82
+torch==2.11.0+cu126
+transformers==5.8.0
+tokenizers==0.22.2
+safetensors==0.7.0
+huggingface_hub==1.14.0
+# Teammate blocking-miss reverse pass (TRANSFERHARSH2 code/p2_reverse/norm.py: "from anyascii import anyascii").
+# NOT installed on this machine and not in the teammate's requirements.txt: the version he used is UNKNOWN.
+# 0.3.3 = latest release on PyPI (ISC license).  His version was not recorded; this affects only the teammate code, which the reproduction does not run.
+anyascii==0.3.3
+
+# ---------------------------------------------------------------------------------------------------------------
+# Transitive dependencies of the packages above, pinned to the versions installed here (resolved from the installed
+# metadata with this interpreter's environment markers).  On Linux, torch additionally pulls nvidia-* CUDA wheels
+# and triton, which are not listed because the reference machine is Windows (the Windows wheel bundles CUDA).
+# ---------------------------------------------------------------------------------------------------------------
+annotated-doc==0.0.4
+anyio==4.13.0
+backports.functools-lru-cache==2.0.0
+certifi==2026.4.22
+click==8.3.3
+colorama==0.4.6 ; platform_system == "Windows"
+filelock==3.25.2
+fsspec==2026.2.0
+h11==0.16.0
+hf-xet==1.5.0
+httpcore==1.0.9
+httpx==0.28.1
+idna==3.13
+Jinja2==3.1.6
+joblib==1.5.3
+markdown-it-py==4.2.0
+MarkupSafe==3.0.3
+mdurl==0.1.2
+mpmath==1.3.0
+narwhals==2.26.0
+networkx==3.6.1
+packaging==26.2
+Pygments==2.20.0
+PyYAML==6.0.3
+regex==2026.4.4
+rich==15.0.0
+roman==5.2
+setuptools==70.2.0
+shellingham==1.5.4
+sympy==1.14.0
+threadpoolctl==3.6.0
+toml==0.10.2
+tqdm==4.67.3
+typer==0.25.1
+typing_extensions==4.15.0
+
+# ---------------------------------------------------------------------------------------------------------------
+# Installed on this machine but NOT needed (no pipeline file imports them) - deliberately not listed:
+#   Unidecode 1.4.0 (GPL-2.0-or-later; imported only by three EDA analysis scripts that are not part of the pipeline),
+#   sentence-transformers 6.1.0 (the MiniLM base model is loaded with transformers.AutoModel*), pandas 3.0.2,
+#   faiss-cpu, jellyfish, accelerate.
+# ---------------------------------------------------------------------------------------------------------------

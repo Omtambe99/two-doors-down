@@ -1,0 +1,44 @@
+# Team HPC!! - CLOUD GPU step: fine-tuning + scoring the FacebookAI/xlm-roberta-large cross-encoder ("cexl").
+#
+# Code: cloud_ce_xl_v2/ (ce_train.py, run_account.sh, RUN_ME.ipynb, setup.sh, tools/setup_env.py) = the Sun 27 Sep run
+#       that also scored the t01 extra pairs; cloud_ce_xl/ = the Sat 26 Sep run (same code and recipe; its scores feed
+#       the t03 pairs and the France v4/v5/v6 models).  Both requirements.txt files are identical.
+# Hardware: 2 x NVIDIA H200 (150 GB), one per cross-fitting group (A = folds 1-2, B = folds 3-4), Lightning AI
+#           studios, Linux, conda env "cloudspace".  bf16, batch 128, max_len 128, lr 1e-5, 1 epoch.
+#
+# VERSIONS ACTUALLY USED - logged by ce_train.py on every box, both runs, both groups
+# (data_cache/cexl/runs/*/logs/*_check.log and data_cache/cexl/t01/runs/xlmr/logs/run_{A,B}.log):
+#     python 3.12.11 | torch 2.8.0+cu128 (CUDA 12.8) | transformers 5.8.0 | polars 1.44.2 | numpy 2.1.3
+# How they got there: RUN_ME.ipynb cell 3 runs tools/setup_env.py, which KEEPS a pre-installed CUDA torch >= 2.4 (the
+# Lightning image evidently had torch 2.8.0+cu128 - inferred: otherwise setup_env.py would have installed its pin
+# torch==2.11.0; the setup_env.py console output itself was not saved) and pip-installs the
+# other pins of cloud_ce_xl_v2/requirements.txt.  After cell 3, this fix was run (the image's conda pandas/scipy were
+# numpy-1 builds; importing transformers failed with "numpy.dtype size changed", see xlmr_A_check.log):
+#     pip install --force-reinstall --no-deps -U "pandas>=2.2.3,<3" "scipy>=1.14"
+#
+# Install on a fresh Linux CUDA box (Python 3.12):  pip install -r requirements_cloud.txt
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+# --- as run (logged on the boxes) ---
+torch==2.8.0+cu128
+transformers==5.8.0
+polars==1.44.2
+numpy==2.1.3
+
+# --- package pins (cloud_ce_xl_v2/requirements.txt); installed by tools/setup_env.py, versions NOT logged on the boxes ---
+tokenizers==0.22.2
+safetensors==0.7.0
+huggingface_hub==1.14.0
+pyarrow==25.0.1
+scikit-learn==1.8.0
+
+# --- numpy-2 ABI fix after setup_env.py; the exact resulting versions were NOT logged (ranges as run) ---
+# pandas is not imported by our code; transformers imports it when present, so a broken pandas breaks the run.
+pandas>=2.2.3,<3
+scipy>=1.14
+
+# Not needed on the box: psutil (only tools/build_data.py, which builds data/ LOCALLY; guarded import).
+# The notebook itself needs a Jupyter kernel (IPython; preinstalled on Lightning).  Model weights are downloaded from
+# the Hugging Face Hub by RUN_ME.ipynb cell 4 / setup.sh (huggingface_hub.snapshot_download): FacebookAI/xlm-roberta-large
+# (MIT, ~560M params).  MODELS = "xlmr" in the v2 run; the v1 run also trained intfloat/multilingual-e5-large, whose
+# scores are NOT used by file 43 (ENVIRONMENT.md section 6).

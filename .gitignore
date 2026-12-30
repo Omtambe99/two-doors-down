@@ -1,0 +1,26 @@
+# the competition data and everything computed from it stay out of this repository
+*.zip
+*.tsv
+*.parquet
+*_student_resource/
+data_raw/
+data_cache/
+eda_outputs/
+output*/
+upload_queue/
+work/
+solution/artifacts/*
+!solution/artifacts/config.json
+!solution/artifacts/models/
+solution/artifacts/models/*
+!solution/artifacts/models/usin_stage2_base_features.json
+
+# Python and editors
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

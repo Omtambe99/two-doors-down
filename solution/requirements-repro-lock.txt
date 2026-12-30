@@ -1,0 +1,33 @@
+# Team HPC!! - LOCK FILE of the reproduction path: the exact environment of the proof run (Python 3.13.13, Windows 11,
+# AMD64), transitive packages included.  Normally use requirements-repro.txt (the 12 packages that compute the outputs,
+# pinned exactly); use this file to rebuild the proof environment itself:  python -m pip install -r requirements-repro-lock.txt
+polars==1.44.2
+polars-runtime-32==1.44.2
+numpy==2.1.3
+scipy==1.17.1
+scikit-learn==1.8.0
+lightgbm==4.7.0
+RapidFuzz==3.14.6
+sparse-dot-topn==1.2.0
+pyarrow==25.0.1
+psutil==7.2.2
+indic_transliteration==2.3.82
+
+# transitive dependencies of the packages above (installed versions)
+annotated-doc==0.0.4
+backports.functools-lru-cache==2.0.0
+click==8.3.3
+colorama==0.4.6 ; platform_system == "Windows"
+joblib==1.5.3
+markdown-it-py==4.2.0
+mdurl==0.1.2
+narwhals==2.26.0
+Pygments==2.20.0
+regex==2026.4.4
+rich==15.0.0
+roman==5.2
+shellingham==1.5.4
+threadpoolctl==3.6.0
+toml==0.10.2
+tqdm==4.67.3
+typer==0.25.1

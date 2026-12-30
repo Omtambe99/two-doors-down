@@ -1,0 +1,26 @@
+{
+ "usin_pruner_thr": 0.01,
+ "v11_pruner_thr": 0.03,
+ "filter_theta": {
+  "US": 0.008,
+  "India": 0.006
+ },
+ "usin_taus": {
+  "US": [
+   0.52,
+   0.76
+  ],
+  "India": [
+   0.5,
+   0.74
+  ]
+ },
+ "france_taus": [
+  0.39,
+  0.8
+ ],
+ "expected_sha256": {
+  "matching_results.tsv": "987248d1b390f324e25fb0e1bc4d295e03477bde3794df8fcb0ec762cad2016c",
+  "candidate_pairs.tsv": "8823e80c56f4075b68609f783d5ce7f1c3b5875a975c882baf7c535a86bd5c2c"
+ }
+}

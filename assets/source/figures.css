@@ -1,0 +1,38 @@
+/* Colours come from the three countries' own road signs:
+   French enamel plaques (blue), Indian milestones (yellow), American street blades (green). */
+:root {
+  --bg: #ffffff; --ink: #16202c; --ink2: #55616f; --line: #dbe1e7; --soft: #cfd7df; --mute: #8a96a3;
+  --blue: #1f4fa3; --yellow: #d39a00; --green: #1b7f4c; --miss: #b3362b;
+  --enamel: #1f4fa3; --enamel-ink: #ffffff; --band: #cfdcf2; --hole: #a9b4bf;
+}
+.dark {
+  --bg: #0d1117; --ink: #e9eef3; --ink2: #9ba7b3; --line: #2b333d; --soft: #3a444f; --mute: #707c89;
+  --blue: #6b9df2; --yellow: #cb9312; --green: #23935c; --miss: #ee7a6d;
+  --enamel: #2a5cb8; --enamel-ink: #ffffff; --band: #24406f; --hole: #55616e;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: transparent; }
+.dark body { background: var(--bg); }
+body { font-family: Bahnschrift, "DIN Alternate", sans-serif; font-weight: 400; color: var(--ink); -webkit-font-smoothing: antialiased; }
+.fig { width: 640px; background: var(--bg); padding: 12px 10px 14px; color: var(--ink); }
+.fig h2 { font-size: 27px; line-height: 1.18; font-weight: 600; margin: 0 0 5px; letter-spacing: -.1px; }
+.fig .sub { font-size: 18px; line-height: 1.38; color: var(--ink2); margin: 0 0 20px; }
+.fig .foot { font-size: 16px; line-height: 1.4; color: var(--ink2); margin: 16px 0 0; }
+svg text { font-family: Bahnschrift, "DIN Alternate", sans-serif; }
+.indic { font-family: "Nirmala UI", "Noto Sans Devanagari", sans-serif; font-weight: 600; }
+
+/* street sign */
+.sign { width: 800px; display: block; }
+
+/* puzzle */
+.ask { display: grid; grid-template-columns: 78px 1fr; align-items: center; column-gap: 14px; padding: 12px 0 16px; }
+.ask .nm { font-size: 28px; font-weight: 600; line-height: 1.15; }
+.ask .ad { font-size: 20px; color: var(--ink2); margin-top: 3px; }
+.rows { border-top: 1.5px solid var(--ink); }
+.row { display: grid; grid-template-columns: 78px 1fr 226px; column-gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); min-height: 72px; }
+.row .nm { font-size: 22px; font-weight: 600; line-height: 1.2; }
+.row .ad { font-size: 18px; color: var(--ink2); margin-top: 2px; }
+.row .v { font-size: 17.5px; line-height: 1.3; }
+.row .v b { display: block; font-weight: 600; font-size: 20px; }
+.row .v span { color: var(--ink2); }
+.pl { justify-self: start; display: block; }

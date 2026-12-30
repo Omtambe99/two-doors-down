@@ -1,0 +1,26 @@
+# Team HPC!! - Amazon ML Challenge 2026, business entity resolution - REPRODUCTION PATH (CPU only, no GPU, no torch).
+#
+# Install into a fresh virtual environment (Python 3.11-3.13; proven on 3.13.13):
+#     python -m pip install -r requirements-repro.txt
+# Windows or Linux (x86-64, glibc >= 2.28, e.g. Ubuntu 20.04+), a CPU with AVX2.  The cross-encoder scores are shipped
+# in artifacts/ce_scores/, so no GPU is used.  Linux: LightGBM needs the system OpenMP library (apt install libgomp1).
+#
+# These packages compute the outputs, so they are pinned EXACTLY to the versions that built the final file; other
+# versions may change tie orders or floating-point results (regex is a dependency of indic_transliteration that runs
+# on the output path, so it is pinned too).  The other dependencies are left to pip (they do not touch the outputs).  The complete environment of the proof run, transitive packages included, is
+# requirements-repro-lock.txt.  reproduce.py checks the installed versions at start (preflight) and says if they differ.
+#
+# pyarrow is REQUIRED: src/translit.py loads the learned transliteration maps with pyarrow inside a guarded import;
+# without it the maps are skipped silently, normalisation changes, and the outputs no longer match.
+polars==1.44.2
+polars-runtime-32==1.44.2
+numpy==2.1.3
+scipy==1.17.1
+scikit-learn==1.8.0
+lightgbm==4.7.0
+RapidFuzz==3.14.6
+sparse-dot-topn==1.2.0
+pyarrow==25.0.1
+psutil==7.2.2
+indic_transliteration==2.3.82
+regex==2026.4.4
