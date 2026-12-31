@@ -4,7 +4,7 @@ This is what team HPC!! from IIIT Allahabad built for the [Amazon ML Challenge 2
 
 | Public score | 0.9909 (macro F0.5), 22nd on the public leaderboard |
 |:---|:---|
-| Final result | Top 50 ([official list](https://docs.google.com/spreadsheets/d/e/2PACX-1vQDMSduegekOef-4HZUTZcV-OVzn-3jymCVab6Xeuw5W934u25dSbetTJ65ikoWUxmIPraEakUYZ8QH/pubhtml), published without ranks) |
+| Final result | Top 100 ([official list](https://docs.google.com/spreadsheets/d/e/2PACX-1vQDMSduegekOef-4HZUTZcV-OVzn-3jymCVab6Xeuw5W934u25dSbetTJ65ikoWUxmIPraEakUYZ8QH/pubhtml), published without ranks) |
 | Shortlist | 4.9 candidate records per business, out of 10 million |
 | Final run | 73 minutes on one desktop CPU, once the language models have scored the pairs |
 
